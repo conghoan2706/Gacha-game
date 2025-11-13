@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Mô Phỏng Gacha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Game quay số trúng thưởng</h1>
+        
+        <div id="trang-thai" class="status-box">
+            <p>Pity 5 sao: <span id="pity-5-sao">0</span>/90</p>
+            <p>Bảo đảm 5 sao giới hạn?: <span id="bao-dam">Không</span></p>
+        </div>
+
+        <div class="button-group">
+            <button id="roll-1-btn">Quay 1 lần</button>
+            <button id="roll-10-btn">Quay 10 lần</button>
+        </div>
+
+        <h2>Kết quả:</h2>
+        <div id="ket-qua" class="results-grid">
+            </div>
+        <div class="admin-link-container">
+    <a href="{{ url_for('admin_page') }}" class="admin-link">Tới Trang Admin ⚙️</a>
+</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

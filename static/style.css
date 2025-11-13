@@ -1,0 +1,102 @@
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container {
+    background-color: #1e1e1e;
+    padding: 2em;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    width: 80%;
+    max-width: 800px;
+    text-align: center;
+}
+.status-box {
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    padding: 1em;
+    border-radius: 5px;
+    margin-bottom: 1.5em;
+}
+.button-group button {
+    background-color: #4a4a88;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: background-color 0.3s;
+}
+.button-group button:hover {
+    background-color: #6a6aff;
+}
+.button-group button:disabled {
+    background-color: #333;
+    cursor: not-allowed;
+}
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 1em;
+}
+.result-item {
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+.rarity-5 { background: linear-gradient(45deg, #ffc107, #ffeb3b); color: #333; font-weight: bold; }
+.rarity-4 { background: linear-gradient(45deg, #ab47bc, #ce93d8); color: white; }
+.rarity-3 { background: linear-gradient(45deg, #42a5f5, #90caf9); color: white; }
+/* --- CSS CHO NÚT ADMIN --- */
+.admin-link-container {
+    margin-top: 30px; /* Tạo khoảng cách với khu vực kết quả */
+    padding-top: 20px;
+    border-top: 1px solid #444; /* Tạo một đường kẻ ngang để phân tách */
+}
+
+.admin-link {
+    display: inline-block;
+    background-color: #333;
+    color: #ccc;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9em;
+    border: 1px solid #555;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.admin-link:hover {
+    background-color: #4a4a88;
+    color: white;
+}
+/* --- CSS CHO NÚT QUAY VỀ TỪ TRANG ADMIN --- */
+.back-link-container {
+    margin-bottom: 30px; /* Tạo khoảng cách với form bên dưới */
+    text-align: left; /* Căn lề trái cho đẹp */
+}
+
+.back-link {
+    display: inline-block;
+    background-color: #333;
+    color: #ccc;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9em;
+    border: 1px solid #555;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.back-link:hover {
+    background-color: #6a6aff; /* Dùng màu hover giống nút quay */
+    color: white;
+}

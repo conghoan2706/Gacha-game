@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Nhân Vật</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* CSS bổ sung cho trang admin */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #444; text-align: left; }
+        th { background-color: #333; }
+        form { background-color: #2a2a2a; padding: 20px; border-radius: 5px; margin-bottom: 30px; }
+        input, select { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 3px; border: 1px solid #555; background-color: #333; color: white; }
+        button { width: 100%; }
+        .delete-link { color: #ff6b6b; text-decoration: none; }
+        .delete-link:hover { text-decoration: underline; }
+        .back-link-container { margin-bottom: 30px; text-align: left; }
+        .back-link { display: inline-block; background-color: #333; color: #ccc; padding: 8px 15px; border-radius: 5px; text-decoration: none; font-size: 0.9em; border: 1px solid #555; transition: background-color 0.3s, color 0.3s; }
+        .back-link:hover { background-color: #6a6aff; color: white; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Trang Quản Lý Nhân Vật</h1>
+
+    <div class="back-link-container">
+        <a href="{{ url_for('index') }}" class="back-link">⏪ Quay Về Trang Mô Phỏng</a>
+    </div>
+
+    <form action="{{ url_for('add_character') }}" method="post">
+        <h2>Thêm Nhân Vật Mới</h2>
+        <input type="text" name="ten" placeholder="Tên nhân vật" required>
+        <input type="text" name="biet_danh" placeholder="Biệt Danh (ví dụ: DJ)" required>
+        <input type="text" name="chuc_vu" placeholder="Chức Vụ (ví dụ: Học sinh)" required>
+        <select name="do_hiem" required>
+            <option value="5">5 Sao ⭐⭐⭐⭐⭐</option>
+            <option value="4">4 Sao ⭐⭐⭐⭐</option>
+        </select>
+        <select name="loai" required>
+            <option value="gioi_han">Giới Hạn (Event)</option>
+            <option value="thuong">Thường (Standard)</option>
+        </select>
+        <button type="submit" class="button-group">Thêm vào CSDL</button>
+    </form>
+
+    <h2>Danh Sách Nhân Vật Hiện Tại</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Tên</th>
+                <th>Độ Hiếm</th>
+                <th>Loại</th>
+                <th>Biệt Danh</th>
+                <th>Chức Vụ</th>
+                <th>Hành Động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for char in characters %}
+            <tr>
+                <td>{{ char.ten }}</td>
+                <td>{{ char.do_hiem }} Sao</td>
+                <td>{{ char.loai }}</td>
+                <td>{{ char.biet_danh }}</td>
+                <td>{{ char.chuc_vu }}</td>
+                <td>
+                    <a href="{{ url_for('delete_character', char_id=char.id) }}" class="delete-link" onclick="return confirm('Bạn chắc chắn muốn xóa nhân vật này?')">Xóa 🗑️</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
